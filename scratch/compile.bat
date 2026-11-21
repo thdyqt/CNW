@@ -1,6 +1,7 @@
 @echo off
 set "JAVA_HOME=C:\Program Files (x86)\BellSoft\LibericaJDK-21-Full"
 set "JAVAC=%JAVA_HOME%\bin\javac.exe"
+if not exist "%JAVAC%" set "JAVAC=javac"
 
 set "CP=c:\xampp\tomcat\lib\*;WEB-INF\lib\*;src"
 

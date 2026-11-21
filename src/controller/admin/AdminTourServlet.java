@@ -24,6 +24,7 @@ public class AdminTourServlet extends HttpServlet {
     private final CategoryDAO categoryDAO = new CategoryDAO();
     private final CityDAO cityDAO = new CityDAO();
     private final AccountDAO accountDAO = new AccountDAO();
+    private final TourReviewBO tourReviewBO = new TourReviewBO();
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
@@ -52,6 +53,28 @@ public class AdminTourServlet extends HttpServlet {
             request.setAttribute("categoryList", categoryDAO.getCategoryTree());
             request.setAttribute("cityList", cityDAO.getAllCities());
             request.getRequestDispatcher("/webContent/admin/pages/tour-create.jsp").forward(request, response);
+            return;
+        }
+
+        if (path.contains("/review/")) {
+            String idStr = path.substring(path.lastIndexOf("/") + 1);
+            try {
+                int id = Integer.parseInt(idStr);
+                Tour tour = tourDAO.getTourById(id);
+                if (tour != null) {
+                    List<TourReview> reviewList = tourReviewBO.getTourReviewsTree(id);
+                    TourRatingStats ratingStats = tourReviewBO.getTourRatingStats(id);
+                    request.setAttribute("tour", tour);
+                    request.setAttribute("reviewList", reviewList);
+                    request.setAttribute("ratingStats", ratingStats);
+                    request.setAttribute("pageTitle", "Đánh giá tour - " + tour.getName());
+                    request.getRequestDispatcher("/webContent/admin/pages/tour-review.jsp").forward(request, response);
+                    return;
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            response.sendRedirect(contextPath + "/admin/tour/list");
             return;
         }
 

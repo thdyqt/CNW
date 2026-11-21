@@ -93,6 +93,15 @@
     </servlet-mapping>
 
     <servlet>
+        <servlet-name>TourReviewServlet</servlet-name>
+        <servlet-class>controller.TourReviewServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TourReviewServlet</servlet-name>
+        <url-pattern>/review/*</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
         <servlet-name>ContactServlet</servlet-name>
         <servlet-class>controller.ContactServlet</servlet-class>
     </servlet>

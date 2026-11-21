@@ -15,6 +15,7 @@ public class TourDetailServlet extends HttpServlet {
     private final TourDAO tourDAO = new TourDAO();
     private final CategoryDAO categoryDAO = new CategoryDAO();
     private final CityDAO cityDAO = new CityDAO();
+    private final TourReviewBO tourReviewBO = new TourReviewBO();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -51,10 +52,27 @@ public class TourDetailServlet extends HttpServlet {
                 cityList = cityDAO.getCitiesWithTours();
             }
 
+            List<TourReview> reviewList = tourReviewBO.getTourReviewsTree(tourDetail.getId());
+            TourRatingStats ratingStats = tourReviewBO.getTourRatingStats(tourDetail.getId());
+
+            boolean canReview = false;
+            boolean hasReviewed = false;
+            Object sessionUser = req.getSession(false) != null ? req.getSession(false).getAttribute("customerUser") : null;
+            if (sessionUser instanceof User) {
+                User customer = (User) sessionUser;
+                Integer eligibleOrderId = tourReviewBO.checkEligibleOrderId(customer, tourDetail.getId());
+                canReview = (eligibleOrderId != null);
+                hasReviewed = tourReviewBO.hasUserReviewed(customer.getId(), tourDetail.getId());
+            }
+
             req.setAttribute("pageTitle", tourDetail.getName() + " - Chi tiết tour");
             req.setAttribute("tourDetail", tourDetail);
             req.setAttribute("cityList", cityList);
             req.setAttribute("breadcrumb", breadcrumb);
+            req.setAttribute("reviewList", reviewList);
+            req.setAttribute("ratingStats", ratingStats);
+            req.setAttribute("canReview", canReview);
+            req.setAttribute("hasReviewed", hasReviewed);
 
             req.getRequestDispatcher("/webContent/client/pages/tour-detail.jsp").forward(req, resp);
         } else {

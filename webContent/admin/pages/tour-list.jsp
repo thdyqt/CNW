@@ -178,6 +178,9 @@
                                 </td>
                                 <td class="inner-center" style="white-space: nowrap;">
                                     <div class="inner-buttons">
+                                        <a class="inner-edit" style="color: #f59e0b; border-color: #f59e0b;" title="Xem đánh giá tour" href="${pageContext.request.contextPath}/${pathAdmin}/tour/review/${item.id}">
+                                            <i class="fa-solid fa-star"></i>
+                                        </a>
                                         <c:if test="${loggedInAdmin.hasPermission('tour-edit')}">
                                             <a class="inner-edit" href="${pageContext.request.contextPath}/${pathAdmin}/tour/edit/${item.id}">
                                                 <i class="fa-regular fa-pen-to-square"></i>

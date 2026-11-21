@@ -3,7 +3,12 @@
 
 <jsp:include page="../layouts/header.jsp" />
 
-<h1 class="box-title">Chỉnh sửa tour</h1>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1 class="box-title" style="margin: 0;">Chỉnh sửa tour</h1>
+    <a href="${pageContext.request.contextPath}/${pathAdmin}/tour/review/${tour.id}" style="display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #f59e0b; color: #d97706; padding: 7px 14px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600;">
+        <i class="fa-solid fa-star"></i> Xem đánh giá của tour này
+    </a>
+</div>
 
 <div class="section-8">
     <form id="tour-edit-form">
