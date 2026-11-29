@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3307
--- Generation Time: Nov 21, 2026 at 08:30 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Máy chủ: 127.0.0.1:3307
+-- Thời gian đã tạo: Th10 29, 2026 lúc 02:36 PM
+-- Phiên bản máy phục vụ: 10.4.32-MariaDB
+-- Phiên bản PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,14 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `tour_management`
+-- Cơ sở dữ liệu: `tour_management`
 --
 
 -- --------------------------------------------------------
-CREATE DATABASE tour_management;
-USE tour_management;
+
 --
--- Table structure for table `accounts_admin`
+-- Cấu trúc bảng cho bảng `accounts_admin`
 --
 
 CREATE TABLE `accounts_admin` (
@@ -50,7 +49,7 @@ CREATE TABLE `accounts_admin` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `accounts_admin`
+-- Đang đổ dữ liệu cho bảng `accounts_admin`
 --
 
 INSERT INTO `accounts_admin` (`id`, `full_name`, `email`, `phone`, `role_id`, `position`, `status`, `token`, `password`, `avatar`, `slug`, `created_by`, `updated_by`, `created_at`, `updated_at`, `deleted`, `deleted_by`, `deleted_at`) VALUES
@@ -64,7 +63,7 @@ INSERT INTO `accounts_admin` (`id`, `full_name`, `email`, `phone`, `role_id`, `p
 -- --------------------------------------------------------
 
 --
--- Table structure for table `categories`
+-- Cấu trúc bảng cho bảng `categories`
 --
 
 CREATE TABLE `categories` (
@@ -86,7 +85,7 @@ CREATE TABLE `categories` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `categories`
+-- Đang đổ dữ liệu cho bảng `categories`
 --
 
 INSERT INTO `categories` (`id`, `name`, `parent_id`, `position`, `avatar`, `description`, `status`, `slug`, `created_by`, `updated_by`, `created_at`, `updated_at`, `deleted`, `deleted_by`, `deleted_at`) VALUES
@@ -106,7 +105,7 @@ INSERT INTO `categories` (`id`, `name`, `parent_id`, `position`, `avatar`, `desc
 -- --------------------------------------------------------
 
 --
--- Table structure for table `cities`
+-- Cấu trúc bảng cho bảng `cities`
 --
 
 CREATE TABLE `cities` (
@@ -115,7 +114,7 @@ CREATE TABLE `cities` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `cities`
+-- Đang đổ dữ liệu cho bảng `cities`
 --
 
 INSERT INTO `cities` (`id`, `name`) VALUES
@@ -157,7 +156,7 @@ INSERT INTO `cities` (`id`, `name`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `contacts`
+-- Cấu trúc bảng cho bảng `contacts`
 --
 
 CREATE TABLE `contacts` (
@@ -175,7 +174,7 @@ CREATE TABLE `contacts` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `contacts`
+-- Đang đổ dữ liệu cho bảng `contacts`
 --
 
 INSERT INTO `contacts` (`id`, `email`, `name`, `phone`, `subject`, `message`, `created_at`, `updated_at`, `deleted`, `deleted_by`, `deleted_at`) VALUES
@@ -190,7 +189,7 @@ INSERT INTO `contacts` (`id`, `email`, `name`, `phone`, `subject`, `message`, `c
 -- --------------------------------------------------------
 
 --
--- Table structure for table `coupons`
+-- Cấu trúc bảng cho bảng `coupons`
 --
 
 CREATE TABLE `coupons` (
@@ -216,7 +215,7 @@ CREATE TABLE `coupons` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `coupons`
+-- Đang đổ dữ liệu cho bảng `coupons`
 --
 
 INSERT INTO `coupons` (`id`, `code`, `title`, `type`, `value`, `min_order_value`, `max_discount_value`, `usage_limit`, `used_count`, `start_date`, `end_date`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`, `deleted`, `deleted_by`, `deleted_at`) VALUES
@@ -227,18 +226,9 @@ INSERT INTO `coupons` (`id`, `code`, `title`, `type`, `value`, `min_order_value`
 -- --------------------------------------------------------
 
 --
--- Table structure for table `forgot_password`
+-- Cấu trúc bảng cho bảng `customer_registration_otp`
 --
 
-CREATE TABLE `forgot_password` (
-  `id` int(11) NOT NULL,
-  `email` varchar(255) NOT NULL,
-  `otp` varchar(20) NOT NULL,
-  `expire_at` datetime DEFAULT NULL,
-  `created_at` datetime DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- OTP đăng ký khách hàng; tách biệt với OTP quên mật khẩu admin.
 CREATE TABLE `customer_registration_otp` (
   `email` varchar(255) NOT NULL,
   `full_name` varchar(255) NOT NULL,
@@ -249,15 +239,27 @@ CREATE TABLE `customer_registration_otp` (
   `attempts` int(11) NOT NULL DEFAULT 0,
   `expires_at` datetime NOT NULL,
   `resend_after` datetime NOT NULL,
-  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`email`),
-  KEY `idx_customer_registration_otp_expires_at` (`expires_at`)
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `news`
+-- Cấu trúc bảng cho bảng `forgot_password`
+--
+
+CREATE TABLE `forgot_password` (
+  `id` int(11) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `otp` varchar(20) NOT NULL,
+  `expire_at` datetime DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `news`
 --
 
 CREATE TABLE `news` (
@@ -280,7 +282,7 @@ CREATE TABLE `news` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `news`
+-- Đang đổ dữ liệu cho bảng `news`
 --
 
 INSERT INTO `news` (`id`, `title`, `slug`, `category`, `avatar`, `description`, `content`, `author`, `views`, `featured`, `status`, `deleted`, `created_at`, `updated_at`, `deleted_by`, `deleted_at`) VALUES
@@ -296,7 +298,7 @@ INSERT INTO `news` (`id`, `title`, `slug`, `category`, `avatar`, `description`, 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `orders`
+-- Cấu trúc bảng cho bảng `orders`
 --
 
 CREATE TABLE `orders` (
@@ -323,7 +325,7 @@ CREATE TABLE `orders` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `orders`
+-- Đang đổ dữ liệu cho bảng `orders`
 --
 
 INSERT INTO `orders` (`id`, `code`, `full_name`, `phone`, `email`, `note`, `items`, `sub_total`, `total`, `coupon_code`, `discount`, `payment_method`, `payment_status`, `status`, `updated_by`, `created_at`, `updated_at`, `deleted`, `deleted_by`, `deleted_at`) VALUES
@@ -349,7 +351,7 @@ INSERT INTO `orders` (`id`, `code`, `full_name`, `phone`, `email`, `note`, `item
 -- --------------------------------------------------------
 
 --
--- Table structure for table `order_items`
+-- Cấu trúc bảng cho bảng `order_items`
 --
 
 CREATE TABLE `order_items` (
@@ -367,7 +369,7 @@ CREATE TABLE `order_items` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `order_items`
+-- Đang đổ dữ liệu cho bảng `order_items`
 --
 
 INSERT INTO `order_items` (`id`, `order_id`, `tour_id`, `quantity_adult`, `quantity_children`, `quantity_baby`, `price_new_adult`, `price_new_children`, `price_new_baby`, `location_from`, `departure_date`) VALUES
@@ -384,7 +386,7 @@ INSERT INTO `order_items` (`id`, `order_id`, `tour_id`, `quantity_adult`, `quant
 -- --------------------------------------------------------
 
 --
--- Table structure for table `roles`
+-- Cấu trúc bảng cho bảng `roles`
 --
 
 CREATE TABLE `roles` (
@@ -403,7 +405,7 @@ CREATE TABLE `roles` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `roles`
+-- Đang đổ dữ liệu cho bảng `roles`
 --
 
 INSERT INTO `roles` (`id`, `name`, `description`, `permissions`, `slug`, `created_by`, `updated_by`, `created_at`, `updated_at`, `deleted`, `deleted_by`, `deleted_at`) VALUES
@@ -417,7 +419,7 @@ INSERT INTO `roles` (`id`, `name`, `description`, `permissions`, `slug`, `create
 -- --------------------------------------------------------
 
 --
--- Table structure for table `setting_website_info`
+-- Cấu trúc bảng cho bảng `setting_website_info`
 --
 
 CREATE TABLE `setting_website_info` (
@@ -437,7 +439,7 @@ CREATE TABLE `setting_website_info` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `setting_website_info`
+-- Đang đổ dữ liệu cho bảng `setting_website_info`
 --
 
 INSERT INTO `setting_website_info` (`id`, `website_name`, `phone`, `email`, `address`, `logo`, `favicon`, `facebook`, `instagram`, `whatsapp`, `youtube`, `copyright`, `github`) VALUES
@@ -446,7 +448,7 @@ INSERT INTO `setting_website_info` (`id`, `website_name`, `phone`, `email`, `add
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tours`
+-- Cấu trúc bảng cho bảng `tours`
 --
 
 CREATE TABLE `tours` (
@@ -484,7 +486,7 @@ CREATE TABLE `tours` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `tours`
+-- Đang đổ dữ liệu cho bảng `tours`
 --
 
 INSERT INTO `tours` (`id`, `code`, `name`, `category_id`, `position`, `status`, `avatar`, `images`, `price_adult`, `price_children`, `price_baby`, `price_new_adult`, `price_new_children`, `price_new_baby`, `stock_adult`, `stock_children`, `stock_baby`, `locations`, `time`, `vehicle`, `departure_date`, `information`, `schedules`, `slug`, `created_by`, `updated_by`, `created_at`, `updated_at`, `deleted`, `deleted_by`, `deleted_at`) VALUES
@@ -510,7 +512,30 @@ INSERT INTO `tours` (`id`, `code`, `name`, `category_id`, `position`, `status`, 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
+-- Cấu trúc bảng cho bảng `tour_reviews`
+--
+
+CREATE TABLE `tour_reviews` (
+  `id` int(11) NOT NULL,
+  `tour_id` int(11) NOT NULL COMMENT 'ID cua tour duoc danh gia',
+  `user_id` int(11) DEFAULT NULL COMMENT 'ID khach hang trong bang users',
+  `order_id` int(11) DEFAULT NULL COMMENT 'ID don hang da hoan thanh',
+  `parent_id` int(11) DEFAULT NULL COMMENT 'ID danh gia goc neu day la phan hoi/reply',
+  `rating` int(11) DEFAULT 5 COMMENT 'So sao danh gia 1-5 sao, reply la 0 hoac NULL',
+  `comment` text NOT NULL COMMENT 'Noi dung danh gia hoac cau tra loi',
+  `user_name` varchar(255) DEFAULT NULL COMMENT 'Ten nguoi danh gia hoac phan hoi',
+  `user_avatar` varchar(255) DEFAULT '/admin/assets/images/AvatarIcon2.jpg',
+  `is_admin_reply` tinyint(1) DEFAULT 0 COMMENT '1 neu la admin/nhan vien tra loi',
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `deleted` tinyint(1) DEFAULT 0 COMMENT '0: hoat dong, 1: da xoa',
+  `deleted_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `users`
 --
 
 CREATE TABLE `users` (
@@ -534,7 +559,7 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `users`
+-- Đang đổ dữ liệu cho bảng `users`
 --
 
 INSERT INTO `users` (`id`, `full_name`, `email`, `password`, `phone`, `address`, `avatar`, `status`, `token_user`, `slug`, `created_by`, `updated_by`, `created_at`, `updated_at`, `deleted`, `deleted_by`, `deleted_at`) VALUES
@@ -550,181 +575,204 @@ INSERT INTO `users` (`id`, `full_name`, `email`, `password`, `phone`, `address`,
 (10, 'Bùi Quốc Anh', 'anhbq@gmail.com', '/BSYl5XFk9ubLi5YubPxa5LYIGY5FF0RD1zgf1V1bq', '0966778899', 'Số 99 Hùng Vương, Nha Trang', '/admin/assets/images/AvatarIcon2.jpg', 'inactive', 'tok_user_010_anhbq', 'bui-quoc-anh', 'Khách hàng', NULL, '2026-11-02 13:25:00', '2026-11-17 15:08:24', 0, NULL, NULL);
 
 --
--- Indexes for dumped tables
+-- Chỉ mục cho các bảng đã đổ
 --
 
 --
--- Indexes for table `accounts_admin`
+-- Chỉ mục cho bảng `accounts_admin`
 --
 ALTER TABLE `accounts_admin`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `categories`
+-- Chỉ mục cho bảng `categories`
 --
 ALTER TABLE `categories`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `slug` (`slug`);
 
 --
--- Indexes for table `cities`
+-- Chỉ mục cho bảng `cities`
 --
 ALTER TABLE `cities`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `contacts`
+-- Chỉ mục cho bảng `contacts`
 --
 ALTER TABLE `contacts`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `coupons`
+-- Chỉ mục cho bảng `coupons`
 --
 ALTER TABLE `coupons`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `code` (`code`);
 
 --
--- Indexes for table `forgot_password`
+-- Chỉ mục cho bảng `customer_registration_otp`
+--
+ALTER TABLE `customer_registration_otp`
+  ADD PRIMARY KEY (`email`),
+  ADD KEY `idx_customer_registration_otp_expires_at` (`expires_at`);
+
+--
+-- Chỉ mục cho bảng `forgot_password`
 --
 ALTER TABLE `forgot_password`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `news`
+-- Chỉ mục cho bảng `news`
 --
 ALTER TABLE `news`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `slug` (`slug`);
 
 --
--- Indexes for table `orders`
+-- Chỉ mục cho bảng `orders`
 --
 ALTER TABLE `orders`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `order_items`
+-- Chỉ mục cho bảng `order_items`
 --
 ALTER TABLE `order_items`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_order` (`order_id`);
 
 --
--- Indexes for table `roles`
+-- Chỉ mục cho bảng `roles`
 --
 ALTER TABLE `roles`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `setting_website_info`
+-- Chỉ mục cho bảng `setting_website_info`
 --
 ALTER TABLE `setting_website_info`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `tours`
+-- Chỉ mục cho bảng `tours`
 --
 ALTER TABLE `tours`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `slug` (`slug`);
 
 --
--- Indexes for table `users`
+-- Chỉ mục cho bảng `tour_reviews`
+--
+ALTER TABLE `tour_reviews`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_tour_id` (`tour_id`),
+  ADD KEY `idx_user_id` (`user_id`),
+  ADD KEY `idx_order_id` (`order_id`),
+  ADD KEY `idx_parent_id` (`parent_id`);
+
+--
+-- Chỉ mục cho bảng `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `email` (`email`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT cho các bảng đã đổ
 --
 
 --
--- AUTO_INCREMENT for table `accounts_admin`
+-- AUTO_INCREMENT cho bảng `accounts_admin`
 --
 ALTER TABLE `accounts_admin`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=102;
 
 --
--- AUTO_INCREMENT for table `categories`
+-- AUTO_INCREMENT cho bảng `categories`
 --
 ALTER TABLE `categories`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
--- AUTO_INCREMENT for table `cities`
+-- AUTO_INCREMENT cho bảng `cities`
 --
 ALTER TABLE `cities`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
--- AUTO_INCREMENT for table `contacts`
+-- AUTO_INCREMENT cho bảng `contacts`
 --
 ALTER TABLE `contacts`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT for table `coupons`
+-- AUTO_INCREMENT cho bảng `coupons`
 --
 ALTER TABLE `coupons`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT for table `forgot_password`
+-- AUTO_INCREMENT cho bảng `forgot_password`
 --
 ALTER TABLE `forgot_password`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT for table `news`
+-- AUTO_INCREMENT cho bảng `news`
 --
 ALTER TABLE `news`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
--- AUTO_INCREMENT for table `orders`
+-- AUTO_INCREMENT cho bảng `orders`
 --
 ALTER TABLE `orders`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
--- AUTO_INCREMENT for table `order_items`
+-- AUTO_INCREMENT cho bảng `order_items`
 --
 ALTER TABLE `order_items`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
--- AUTO_INCREMENT for table `roles`
+-- AUTO_INCREMENT cho bảng `roles`
 --
 ALTER TABLE `roles`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT for table `setting_website_info`
+-- AUTO_INCREMENT cho bảng `setting_website_info`
 --
 ALTER TABLE `setting_website_info`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `tours`
+-- AUTO_INCREMENT cho bảng `tours`
 --
 ALTER TABLE `tours`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
--- AUTO_INCREMENT for table `users`
+-- AUTO_INCREMENT cho bảng `tour_reviews`
+--
+ALTER TABLE `tour_reviews`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `users`
 --
 ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
--- Constraints for dumped tables
+-- Các ràng buộc cho các bảng đã đổ
 --
 
 --
--- Constraints for table `order_items`
+-- Các ràng buộc cho bảng `order_items`
 --
 ALTER TABLE `order_items`
   ADD CONSTRAINT `fk_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE;
