@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<fmt:setLocale value="vi_VN" />
 
 <c:if test="${empty tourListSection2}">
     <c:redirect url="/home" />
@@ -199,11 +200,13 @@
                         <div class="inner-label">Giây</div>
                     </div>
                 </div>
-                <div class="inner-discount-title">GIẢM ĐẾN</div>
-                <div class="inner-discount-price">
-                    990.000
-                    <span class="unit">đ</span>
-                </div>
+                <c:if test="${maxDiscountAmountSection2 > 0}">
+                    <div class="inner-discount-title">GIẢM ĐẾN</div>
+                    <div class="inner-discount-price">
+                        <fmt:formatNumber value="${maxDiscountAmountSection2}" type="number" groupingUsed="true" />
+                        <span class="unit">đ</span>
+                    </div>
+                </c:if>
             </div>
             <div class="inner-list">
                 <div class="swiper swiper-section-2">
