@@ -128,10 +128,23 @@ public class OrderServlet extends HttpServlet {
             return;
         }
 
-        // Xây dựng returnUrl động tương thích cả localhost lẫn domain thật
-        String baseUrl = req.getScheme() + "://" + req.getServerName()
-                + ((req.getServerPort() == 80 || req.getServerPort() == 443) ? "" : ":" + req.getServerPort())
-                + req.getContextPath();
+        // Xây dựng returnUrl động tương thích cả localhost, ngrok lẫn Reverse Proxy (Railway)
+        String forwardedProto = req.getHeader("X-Forwarded-Proto");
+        String scheme = (forwardedProto != null && !forwardedProto.trim().isEmpty())
+                ? forwardedProto.split(",")[0].trim()
+                : req.getScheme();
+        String forwardedHost = req.getHeader("X-Forwarded-Host");
+        String hostHeader = (forwardedHost != null && !forwardedHost.trim().isEmpty())
+                ? forwardedHost.split(",")[0].trim()
+                : req.getHeader("Host");
+        String baseUrl;
+        if (hostHeader != null && !hostHeader.trim().isEmpty()) {
+            baseUrl = scheme + "://" + hostHeader.trim() + req.getContextPath();
+        } else {
+            int port = req.getServerPort();
+            String portPart = (forwardedProto != null || port == 80 || port == 443) ? "" : ":" + port;
+            baseUrl = scheme + "://" + req.getServerName() + portPart + req.getContextPath();
+        }
         String returnUrl = baseUrl + "/order/payment-vnpay-result";
 
         String paymentUrl = VNPayUtil.createPaymentUrl(req, order.getCode(), (long) order.getTotal(), returnUrl);

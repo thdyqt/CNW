@@ -14,15 +14,15 @@ public class CloudinaryUtil {
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
     private static String getCloudName() {
-        return EnvUtil.get("CLOUDINARY_NAME", "r5hwa2cj");
+        return EnvUtil.get("CLOUDINARY_NAME", "");
     }
 
     private static String getApiKey() {
-        return EnvUtil.get("CLOUDINARY_API_KEY", "585143441282468");
+        return EnvUtil.get("CLOUDINARY_API_KEY", "");
     }
 
     private static String getApiSecret() {
-        return EnvUtil.get("CLOUDINARY_API_SECRET", "iOIjfo3rpO1zM14FXMoBdJKft6M");
+        return EnvUtil.get("CLOUDINARY_API_SECRET", "");
     }
 
     public static String upload(Part filePart) {
@@ -47,6 +47,10 @@ public class CloudinaryUtil {
             String cloudName = getCloudName();
             String apiKey = getApiKey();
             String apiSecret = getApiSecret();
+            if (cloudName.isEmpty() || apiKey.isEmpty() || apiSecret.isEmpty()) {
+                System.err.println("[CloudinaryUtil] Chua cau hinh CLOUDINARY_NAME / API_KEY / API_SECRET trong .env / bien moi truong!");
+                return null;
+            }
 
             long timestamp = System.currentTimeMillis() / 1000L;
             String toSign = "timestamp=" + timestamp + apiSecret;

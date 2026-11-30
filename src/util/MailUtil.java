@@ -19,11 +19,11 @@ public class MailUtil {
     }
 
     private static String getEmailUser() {
-        return EnvUtil.get("EMAIL_USER", "ptd.ntn2907@gmail.com");
+        return EnvUtil.get("EMAIL_USER", "");
     }
 
     private static String getEmailPass() {
-        return EnvUtil.get("EMAIL_PASS", "qfdk pykl ypkq cdds");
+        return EnvUtil.get("EMAIL_PASS", "");
     }
 
     public static boolean sendMail(String toEmail, String subject, String htmlContent) {
@@ -34,6 +34,10 @@ public class MailUtil {
 
         final String user = getEmailUser();
         final String pass = getEmailPass();
+        if (user.trim().isEmpty() || pass.trim().isEmpty()) {
+            System.err.println("[MailUtil] Chua cau hinh EMAIL_USER hoac EMAIL_PASS trong .env / bien moi truong!");
+            return false;
+        }
         final String host = getSmtpHost();
         final int port = getSmtpPort();
 
