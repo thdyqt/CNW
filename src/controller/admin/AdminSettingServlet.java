@@ -81,6 +81,12 @@ public class AdminSettingServlet extends HttpServlet {
         list.add(new PermissionItem("Sửa đơn hàng", "order-edit"));
         list.add(new PermissionItem("Xóa đơn hàng", "order-delete"));
         list.add(new PermissionItem("Thùng rác đơn hàng", "order-trash"));
+        // Mã giảm giá
+        list.add(new PermissionItem("Xem mã giảm giá", "coupon-view"));
+        list.add(new PermissionItem("Tạo mã giảm giá", "coupon-create"));
+        list.add(new PermissionItem("Sửa mã giảm giá", "coupon-edit"));
+        list.add(new PermissionItem("Xóa mã giảm giá", "coupon-delete"));
+        list.add(new PermissionItem("Thùng rác mã giảm giá", "coupon-trash"));
         // Người dùng
         list.add(new PermissionItem("Xem người dùng", "user-view"));
         list.add(new PermissionItem("Tạo người dùng", "user-create"));
@@ -91,6 +97,12 @@ public class AdminSettingServlet extends HttpServlet {
         list.add(new PermissionItem("Xem thông tin liên hệ", "contact-view"));
         list.add(new PermissionItem("Xóa thông tin liên hệ", "contact-delete"));
         list.add(new PermissionItem("Thùng rác liên hệ", "contact-trash"));
+        // Bài viết / Tin tức
+        list.add(new PermissionItem("Xem bài viết / tin tức", "news-view"));
+        list.add(new PermissionItem("Tạo bài viết / tin tức", "news-create"));
+        list.add(new PermissionItem("Sửa bài viết / tin tức", "news-edit"));
+        list.add(new PermissionItem("Xóa bài viết / tin tức", "news-delete"));
+        list.add(new PermissionItem("Thùng rác bài viết / tin tức", "news-trash"));
         // Cài đặt chung & Website
         list.add(new PermissionItem("Cài đặt chung & Website", "setting-view"));
         list.add(new PermissionItem("Chỉnh sửa thông tin website", "setting-edit"));
