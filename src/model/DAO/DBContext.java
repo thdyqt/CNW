@@ -32,6 +32,7 @@ public class DBContext {
             String url = "jdbc:mysql://" + HOST + ":" + port + "/" + DB_NAME + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=UTF-8";
             return DriverManager.getConnection(url, USER, PASSWORD);
         } catch (Exception e) {
+            System.err.println("[DBContext] Loi ket noi MySQL (" + HOST + ":" + port + "/" + DB_NAME + ", user=" + USER + "): " + e.getMessage());
             return null;
         }
     }
