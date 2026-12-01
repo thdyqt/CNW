@@ -62,16 +62,16 @@
                 </div>
             </div>
 
-            <div style="min-width: 170px;">
+            <div style="min-width: 190px;">
                 <c:forEach var="star" items="${[5, 4, 3, 2, 1]}">
                     <c:set var="starCount" value="${star == 5 ? ratingStats.count5 : (star == 4 ? ratingStats.count4 : (star == 3 ? ratingStats.count3 : (star == 2 ? ratingStats.count2 : ratingStats.count1)))}" />
                     <c:set var="starPercent" value="${ratingStats.getPercent(starCount)}" />
                     <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 4px;">
-                        <span style="width: 22px; font-weight: 600;">${star} <i class="fa-solid fa-star" style="color: #f59e0b; font-size: 10px;"></i></span>
+                        <span style="min-width: 30px; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; flex-shrink: 0; font-weight: 600;">${star} <i class="fa-solid fa-star" style="color: #f59e0b; font-size: 10px;"></i></span>
                         <div style="flex: 1; height: 6px; background: #e2e8f0; border-radius: 99px; overflow: hidden;">
                             <div style="height: 100%; width: ${starPercent}%; background: #f59e0b; border-radius: 99px;"></div>
                         </div>
-                        <span style="color: #64748b; font-size: 11px; width: 24px; text-align: right;">${starCount}</span>
+                        <span style="color: #64748b; font-size: 11px; width: 24px; text-align: right; flex-shrink: 0;">${starCount}</span>
                     </div>
                 </c:forEach>
             </div>
