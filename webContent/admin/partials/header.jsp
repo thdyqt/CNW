@@ -11,11 +11,11 @@
         </a>
     </div>
     <div class="inner-wrap">
-        <div class="inner-notify">
-            <img src="${pageContext.request.contextPath}/public/admin/assets/images/BellIcon.svg" alt="Bell" />
-            <span>0</span>
-        </div>
-        <div class="inner-account">
+        <a class="inner-btn-client" href="${pageContext.request.contextPath}/home" title="Chuyển đến giao diện khách hàng">
+            <i class="fa-solid fa-globe"></i>
+            <span>Trang khách hàng</span>
+        </a>
+        <a class="inner-account" href="${pageContext.request.contextPath}/${pathAdmin}/profile/edit" title="Thông tin cá nhân">
             <div class="inner-avatar">
                 <img src="${not empty loggedInAdmin.avatar ? loggedInAdmin.avatar : pageContext.request.contextPath.concat('/public/admin/assets/images/AvatarIcon.jpg')}" alt="Avatar" />
             </div>
@@ -23,7 +23,7 @@
                 <div class="inner-name">${not empty loggedInAdmin.fullName ? loggedInAdmin.fullName : 'Phan Thanh Duy'}</div>
                 <div class="inner-role">${not empty loggedInAdmin.roleName ? loggedInAdmin.roleName : 'Quản trị viên'}</div>
             </div>
-        </div>
+        </a>
         <button class="inner-button-menu" type="button">
             <i class="fa-solid fa-bars"></i>
         </button>
