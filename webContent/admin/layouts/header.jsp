@@ -14,12 +14,12 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/public/admin/assets/css/style.css?v=20261201_header02">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="${pageContext.request.contextPath}/public/admin/assets/js/notify.js?v=4"></script>
-    <script src="https://cdn.tiny.cloud/1/g7onstdn9mpkxz9eie04kc8ods3a56qygq0xj7mo254847xh/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js" referrerpolicy="origin"></script>
     <script>
         const CONTEXT_PATH = "${pageContext.request.contextPath}";
         const pathAdmin = (CONTEXT_PATH ? CONTEXT_PATH.replace(/^\//, '') + "/" : "") + "${pathAdmin}";
     </script>
-    <script src="${pageContext.request.contextPath}/public/admin/assets/js/tinymce-config.js"></script>
+    <script src="${pageContext.request.contextPath}/public/admin/assets/js/tinymce-config.js?v=20261201_01"></script>
 </head>
 <body>
     <c:if test="${not empty messages.success || not empty sessionScope.flashSuccess}">
