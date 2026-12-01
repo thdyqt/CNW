@@ -407,6 +407,57 @@ public class OrderDAO {
         return getOrderByCodeAndPhone(code, null);
     }
 
+    public List<Order> getOrdersByCustomer(String phone, String email) {
+        List<Order> list = new ArrayList<>();
+        String rawPhone = phone != null ? phone.trim() : "";
+        String digitsPhone = rawPhone.replaceAll("[^0-9+]", "");
+        String cleanEmail = email != null ? email.trim() : "";
+
+        if (rawPhone.isEmpty() && cleanEmail.isEmpty()) {
+            return list;
+        }
+
+        StringBuilder sql = new StringBuilder("SELECT * FROM orders WHERE deleted = 0 AND (");
+        List<Object> params = new ArrayList<>();
+        boolean hasCondition = false;
+
+        if (!rawPhone.isEmpty()) {
+            sql.append("(phone = ? OR REPLACE(phone, ' ', '') = ? OR REPLACE(phone, '.', '') = ?)");
+            params.add(rawPhone);
+            params.add(digitsPhone);
+            params.add(digitsPhone);
+            hasCondition = true;
+        }
+
+        if (!cleanEmail.isEmpty()) {
+            if (hasCondition) {
+                sql.append(" OR ");
+            }
+            sql.append("LOWER(email) = LOWER(?)");
+            params.add(cleanEmail);
+        }
+
+        sql.append(") ORDER BY created_at DESC, id DESC");
+
+        try (Connection conn = DBContext.getConnection()) {
+            if (conn != null) {
+                try (PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+                    for (int i = 0; i < params.size(); i++) {
+                        ps.setObject(i + 1, params.get(i));
+                    }
+                    try (ResultSet rs = ps.executeQuery()) {
+                        while (rs.next()) {
+                            list.add(mapResultSetToOrder(rs, conn));
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
     public boolean updatePaymentStatus(String code, String paymentStatus) {
         String sql = "UPDATE orders SET payment_status = ?, updated_at = NOW() WHERE code = ? AND deleted = 0";
         try (Connection conn = DBContext.getConnection()) {

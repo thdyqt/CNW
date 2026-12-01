@@ -1,20 +1,32 @@
 package controller;
 
+import model.BEAN.Order;
 import model.BEAN.User;
 import model.DAO.CustomerRegistrationOtpDAO;
+import model.DAO.OrderDAO;
 import model.DAO.UserDAO;
+import util.CloudinaryUtil;
 import util.MailUtil;
 import java.io.IOException;
 import java.security.SecureRandom;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 import javax.servlet.ServletException;
+import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import javax.servlet.http.Part;
 
+@MultipartConfig(
+    maxFileSize = 10485760,
+    maxRequestSize = 20971520,
+    fileSizeThreshold = 0
+)
 public class CustomerAccountServlet extends HttpServlet {
     private static final String CUSTOMER_SESSION_KEY = "customerUser";
     private static final String REGISTRATION_EMAIL_KEY = "customerRegistrationEmail";
@@ -29,6 +41,7 @@ public class CustomerAccountServlet extends HttpServlet {
 
     private final UserDAO userDAO = new UserDAO();
     private final CustomerRegistrationOtpDAO otpDAO = new CustomerRegistrationOtpDAO();
+    private final OrderDAO orderDAO = new OrderDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -116,6 +129,56 @@ public class CustomerAccountServlet extends HttpServlet {
             request.setAttribute("pageTitle", "Thông tin cá nhân - DUT Travel");
             consumeFlash(session, request);
             request.getRequestDispatcher("/webContent/client/pages/customer-profile.jsp").forward(request, response);
+            return;
+        }
+
+        if (path.endsWith("/orders") || path.endsWith("/order-history")) {
+            User customer = refreshActiveCustomer(session);
+            if (customer == null) {
+                response.sendRedirect(request.getContextPath() + "/account/login");
+                return;
+            }
+
+            List<Order> allOrders = orderDAO.getOrdersByCustomer(customer.getPhone(), customer.getEmail());
+            String statusFilter = trim(request.getParameter("status")).toLowerCase(Locale.ROOT);
+
+            int totalCount = allOrders.size();
+            int initialCount = 0;
+            int doneCount = 0;
+            int cancelCount = 0;
+            List<Order> filteredOrders = new ArrayList<>();
+
+            for (Order order : allOrders) {
+                String st = order.getStatus() != null ? order.getStatus().trim().toLowerCase(Locale.ROOT) : "initial";
+                if ("done".equals(st) || "success".equals(st)) {
+                    doneCount++;
+                } else if ("cancel".equals(st)) {
+                    cancelCount++;
+                } else {
+                    initialCount++;
+                }
+
+                if (statusFilter.isEmpty() || "all".equals(statusFilter)) {
+                    filteredOrders.add(order);
+                } else if ("done".equals(statusFilter) && ("done".equals(st) || "success".equals(st))) {
+                    filteredOrders.add(order);
+                } else if ("initial".equals(statusFilter) && !"done".equals(st) && !"success".equals(st) && !"cancel".equals(st)) {
+                    filteredOrders.add(order);
+                } else if (statusFilter.equals(st)) {
+                    filteredOrders.add(order);
+                }
+            }
+
+            request.setAttribute("customerUser", customer);
+            request.setAttribute("orderList", filteredOrders);
+            request.setAttribute("statusFilter", statusFilter);
+            request.setAttribute("totalCount", totalCount);
+            request.setAttribute("initialCount", initialCount);
+            request.setAttribute("doneCount", doneCount);
+            request.setAttribute("cancelCount", cancelCount);
+            request.setAttribute("pageCurrent", "orders");
+            request.setAttribute("pageTitle", "Lịch sử đơn hàng - DUT Travel");
+            request.getRequestDispatcher("/webContent/client/pages/customer-orders.jsp").forward(request, response);
             return;
         }
 
@@ -334,7 +397,51 @@ public class CustomerAccountServlet extends HttpServlet {
             request.getRequestDispatcher("/webContent/client/pages/customer-profile.jsp").forward(request, response);
             return;
         }
-        if (!userDAO.updateCustomerProfile(current.getId(), fullName, phone, address)) {
+
+        String newAvatarUrl = null;
+        String contentType = request.getContentType();
+        if (contentType != null && contentType.toLowerCase(Locale.ROOT).startsWith("multipart/")) {
+            try {
+                Part avatarPart = request.getPart("avatar");
+                if (avatarPart != null && avatarPart.getSize() > 0) {
+                    String partType = avatarPart.getContentType();
+                    if (partType == null || !partType.toLowerCase(Locale.ROOT).startsWith("image/")) {
+                        request.setAttribute("customerUser", current);
+                        request.setAttribute("error", "Vui lòng chọn tệp hình ảnh hợp lệ (JPG, PNG, WEBP, GIF).");
+                        request.setAttribute("pageTitle", "Thông tin cá nhân - DUT Travel");
+                        request.getRequestDispatcher("/webContent/client/pages/customer-profile.jsp").forward(request, response);
+                        return;
+                    }
+                    if (avatarPart.getSize() > 5L * 1024 * 1024) {
+                        request.setAttribute("customerUser", current);
+                        request.setAttribute("error", "Dung lượng ảnh đại diện tối đa 5MB.");
+                        request.setAttribute("pageTitle", "Thông tin cá nhân - DUT Travel");
+                        request.getRequestDispatcher("/webContent/client/pages/customer-profile.jsp").forward(request, response);
+                        return;
+                    }
+                    String uploadedUrl = CloudinaryUtil.upload(avatarPart);
+                    if (uploadedUrl == null || uploadedUrl.trim().isEmpty()) {
+                        request.setAttribute("customerUser", current);
+                        request.setAttribute("error", "Không thể tải ảnh lên Cloudinary. Vui lòng thử lại sau.");
+                        request.setAttribute("pageTitle", "Thông tin cá nhân - DUT Travel");
+                        request.getRequestDispatcher("/webContent/client/pages/customer-profile.jsp").forward(request, response);
+                        return;
+                    }
+                    newAvatarUrl = uploadedUrl.trim();
+                } else if ("1".equals(trim(request.getParameter("removeAvatar")))) {
+                    newAvatarUrl = "";
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                request.setAttribute("customerUser", current);
+                request.setAttribute("error", "Có lỗi khi xử lý ảnh đại diện. Vui lòng thử lại.");
+                request.setAttribute("pageTitle", "Thông tin cá nhân - DUT Travel");
+                request.getRequestDispatcher("/webContent/client/pages/customer-profile.jsp").forward(request, response);
+                return;
+            }
+        }
+
+        if (!userDAO.updateCustomerProfile(current.getId(), fullName, phone, address, newAvatarUrl)) {
             request.setAttribute("customerUser", current);
             request.setAttribute("error", "Cập nhật thông tin chưa thành công. Vui lòng thử lại.");
             request.setAttribute("pageTitle", "Thông tin cá nhân - DUT Travel");

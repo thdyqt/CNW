@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 
 <jsp:include page="../layouts/header.jsp" />
 
@@ -62,7 +63,7 @@
                 <!-- Box Tour Reviews -->
                 <div class="box-tour-reviews" id="tour-reviews-section">
                     <div class="inner-title-main">
-                        <i class="fa-solid fa-comments mr-2"></i> Đánh Giá & Nhận Xét
+                        <i class="fa-solid fa-comments"></i> Đánh Giá & Nhận Xét
                     </div>
 
                     <!-- Thống kê điểm số tổng quan -->
@@ -154,12 +155,12 @@
                                         <span class="star-text-rating" id="starRatingText">5 sao - Rất tuyệt vời!</span>
                                         <input type="hidden" id="inputRatingValue" value="5" />
                                     </div>
-                                    <div class="form-group mb-3">
-                                        <textarea id="reviewCommentInput" class="form-control review-textarea" rows="3" placeholder="Chia sẻ trải nghiệm chân thực của bạn về hướng dẫn viên, phương tiện di chuyển, bữa ăn, lịch trình tham quan..."></textarea>
+                                    <div class="review-form-field">
+                                        <textarea id="reviewCommentInput" class="review-textarea" rows="3" placeholder="Chia sẻ trải nghiệm chân thực của bạn về hướng dẫn viên, phương tiện di chuyển, bữa ăn, lịch trình tham quan..."></textarea>
                                     </div>
-                                    <div class="form-actions text-right">
-                                        <button type="button" class="btn btn-primary btn-submit-review" id="btnSubmitReview" data-tour-id="${tourDetail.id}">
-                                            <i class="fa-solid fa-paper-plane mr-1"></i> Gửi Đánh Giá
+                                    <div class="review-form-actions">
+                                        <button type="button" class="review-btn review-btn-primary btn-submit-review" id="btnSubmitReview" data-tour-id="${tourDetail.id}">
+                                            <i class="fa-solid fa-paper-plane"></i> Gửi Đánh Giá
                                         </button>
                                     </div>
                                 </div>
@@ -183,13 +184,21 @@
                             </c:when>
                             <c:otherwise>
                                 <c:forEach var="rev" items="${reviewList}">
+                                    <c:set var="revInitial" value="${not empty rev.userName ? fn:toUpperCase(fn:substring(fn:trim(rev.userName), 0, 1)) : 'K'}" />
+                                    <c:set var="hasRevAvatar" value="${not empty rev.userAvatar and not fn:contains(rev.userAvatar, 'AvatarIcon')}" />
+                                    <c:set var="revAvatarUrl" value="${rev.userAvatar.startsWith('http') ? rev.userAvatar : pageContext.request.contextPath.concat(rev.userAvatar)}" />
                                     <div class="review-item-card" id="review-item-${rev.id}">
                                         <div class="review-header">
                                             <div class="user-meta">
-                                                <img src="${not empty rev.userAvatar ? rev.userAvatar : '/admin/assets/images/AvatarIcon2.jpg'}" alt="${rev.userName}" class="avatar-img" />
+                                                <div class="review-avatar-badge">
+                                                    <span>${revInitial}</span>
+                                                    <c:if test="${hasRevAvatar}">
+                                                        <img src="${revAvatarUrl}" alt="${fn:escapeXml(rev.userName)}" class="avatar-img" onerror="this.remove();" />
+                                                    </c:if>
+                                                </div>
                                                 <div class="user-info">
                                                     <div class="name-badge-row">
-                                                        <span class="user-name">${rev.userName}</span>
+                                                        <span class="user-name"><c:out value="${rev.userName}" /></span>
                                                         <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Đã trải nghiệm tour</span>
                                                     </div>
                                                     <div class="date-text">${rev.createdAtFormatted}</div>
@@ -203,13 +212,13 @@
                                         </div>
 
                                         <div class="review-body" id="review-body-${rev.id}">
-                                            <p class="review-text">${rev.comment}</p>
+                                            <p class="review-text"><c:out value="${rev.comment}" /></p>
                                         </div>
 
                                         <!-- Edit box cho đánh giá gốc (ẩn mặc định) -->
                                         <div class="edit-review-box d-none" id="edit-box-${rev.id}">
-                                            <div class="edit-rating-picker mb-2">
-                                                <span class="mr-2 font-weight-bold" style="font-size: 13px;">Sửa số sao:</span>
+                                            <div class="edit-rating-picker">
+                                                <span class="picker-label">Sửa số sao:</span>
                                                 <div class="star-rating-select star-edit-select" data-target="edit-rating-${rev.id}">
                                                     <c:forEach begin="1" end="5" var="es">
                                                         <i class="fa-solid fa-star ${es <= rev.rating ? 'active' : ''}" data-rating="${es}"></i>
@@ -217,10 +226,10 @@
                                                 </div>
                                                 <input type="hidden" id="edit-rating-${rev.id}" value="${rev.rating}" />
                                             </div>
-                                            <textarea class="form-control mb-2" id="edit-comment-${rev.id}" rows="3">${rev.comment}</textarea>
-                                            <div class="d-flex justify-content-end gap-2">
-                                                <button type="button" class="btn btn-sm btn-secondary btn-cancel-edit" data-id="${rev.id}">Hủy</button>
-                                                <button type="button" class="btn btn-sm btn-primary btn-save-edit" data-id="${rev.id}">Lưu thay đổi</button>
+                                            <textarea class="review-textarea is-compact" id="edit-comment-${rev.id}" rows="3"><c:out value="${rev.comment}" /></textarea>
+                                            <div class="review-inline-actions">
+                                                <button type="button" class="review-btn review-btn-sm review-btn-secondary btn-cancel-edit" data-id="${rev.id}">Hủy</button>
+                                                <button type="button" class="review-btn review-btn-sm review-btn-primary btn-save-edit" data-id="${rev.id}">Lưu thay đổi</button>
                                             </div>
                                         </div>
 
@@ -241,10 +250,10 @@
 
                                         <!-- Form nhập trả lời (ẩn mặc định) -->
                                         <div class="reply-input-box d-none" id="reply-box-${rev.id}">
-                                            <textarea class="form-control mb-2" id="reply-comment-${rev.id}" rows="2" placeholder="Nhập câu trả lời hoặc trao đổi..."></textarea>
-                                            <div class="d-flex justify-content-end gap-2">
-                                                <button type="button" class="btn btn-sm btn-secondary btn-cancel-reply" data-id="${rev.id}">Hủy</button>
-                                                <button type="button" class="btn btn-sm btn-primary btn-send-reply" data-id="${rev.id}" data-tour-id="${tourDetail.id}">
+                                            <textarea class="review-textarea is-compact" id="reply-comment-${rev.id}" rows="2" placeholder="Nhập câu trả lời hoặc trao đổi..."></textarea>
+                                            <div class="review-inline-actions">
+                                                <button type="button" class="review-btn review-btn-sm review-btn-secondary btn-cancel-reply" data-id="${rev.id}">Hủy</button>
+                                                <button type="button" class="review-btn review-btn-sm review-btn-primary btn-send-reply" data-id="${rev.id}" data-tour-id="${tourDetail.id}">
                                                     <i class="fa-solid fa-paper-plane"></i> Gửi trả lời
                                                 </button>
                                             </div>
@@ -254,13 +263,28 @@
                                         <c:if test="${not empty rev.replies}">
                                             <div class="replies-sub-list">
                                                 <c:forEach var="reply" items="${rev.replies}">
+                                                    <c:set var="repInitial" value="${not empty reply.userName ? fn:toUpperCase(fn:substring(fn:trim(reply.userName), 0, 1)) : 'K'}" />
+                                                    <c:set var="hasRepAvatar" value="${not empty reply.userAvatar and not fn:contains(reply.userAvatar, 'AvatarIcon')}" />
+                                                    <c:set var="repAvatarUrl" value="${reply.userAvatar.startsWith('http') ? reply.userAvatar : pageContext.request.contextPath.concat(reply.userAvatar)}" />
                                                     <div class="reply-sub-item ${reply.adminReply ? 'admin-reply-item' : ''}" id="review-item-${reply.id}">
                                                         <div class="reply-header">
                                                             <div class="user-meta">
-                                                                <img src="${not empty reply.userAvatar ? reply.userAvatar : '/admin/assets/images/AvatarIcon2.jpg'}" alt="${reply.userName}" class="avatar-sub-img" />
+                                                                <div class="review-avatar-badge is-sub ${reply.adminReply ? 'is-admin' : ''}">
+                                                                    <c:choose>
+                                                                        <c:when test="${reply.adminReply}">
+                                                                            <i class="fa-solid fa-headset"></i>
+                                                                        </c:when>
+                                                                        <c:otherwise>
+                                                                            <span>${repInitial}</span>
+                                                                        </c:otherwise>
+                                                                    </c:choose>
+                                                                    <c:if test="${hasRepAvatar}">
+                                                                        <img src="${repAvatarUrl}" alt="${fn:escapeXml(reply.userName)}" class="avatar-sub-img" onerror="this.remove();" />
+                                                                    </c:if>
+                                                                </div>
                                                                 <div class="user-info">
                                                                     <div class="name-badge-row">
-                                                                        <span class="user-name font-weight-bold">${reply.userName}</span>
+                                                                        <span class="user-name"><c:out value="${reply.userName}" /></span>
                                                                         <c:choose>
                                                                             <c:when test="${reply.adminReply}">
                                                                                 <span class="admin-badge"><i class="fa-solid fa-headset"></i> Quản trị viên</span>
@@ -276,15 +300,15 @@
                                                         </div>
 
                                                         <div class="reply-body" id="review-body-${reply.id}">
-                                                            <p class="reply-text">${reply.comment}</p>
+                                                            <p class="reply-text"><c:out value="${reply.comment}" /></p>
                                                         </div>
 
                                                         <!-- Edit box cho câu trả lời (ẩn mặc định) -->
                                                         <div class="edit-review-box d-none" id="edit-box-${reply.id}">
-                                                            <textarea class="form-control mb-2" id="edit-comment-${reply.id}" rows="2">${reply.comment}</textarea>
-                                                            <div class="d-flex justify-content-end gap-2">
-                                                                <button type="button" class="btn btn-sm btn-secondary btn-cancel-edit" data-id="${reply.id}">Hủy</button>
-                                                                <button type="button" class="btn btn-sm btn-primary btn-save-edit" data-id="${reply.id}">Lưu thay đổi</button>
+                                                            <textarea class="review-textarea is-compact" id="edit-comment-${reply.id}" rows="2"><c:out value="${reply.comment}" /></textarea>
+                                                            <div class="review-inline-actions">
+                                                                <button type="button" class="review-btn review-btn-sm review-btn-secondary btn-cancel-edit" data-id="${reply.id}">Hủy</button>
+                                                                <button type="button" class="review-btn review-btn-sm review-btn-primary btn-save-edit" data-id="${reply.id}">Lưu thay đổi</button>
                                                             </div>
                                                         </div>
 
@@ -608,16 +632,97 @@
     font-weight: 600;
     color: #f59e0b;
 }
-.review-textarea {
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    font-size: 14px;
-    resize: vertical;
+.review-form-field {
+    width: 100%;
 }
-.btn-submit-review {
-    padding: 9px 22px;
+.review-textarea {
+    display: block;
+    width: 100%;
+    min-height: 98px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.55;
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.review-textarea.is-compact {
+    min-height: 76px;
+}
+.review-textarea:focus {
+    outline: none;
+    border-color: var(--blue, #275B8C);
+    box-shadow: 0 0 0 3px rgba(39, 91, 140, 0.14);
+}
+.review-textarea::placeholder {
+    color: #94a3b8;
+}
+.review-form-actions,
+.review-inline-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+.edit-rating-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+.edit-rating-picker .picker-label {
+    font-size: 13px;
     font-weight: 600;
+    color: #334155;
+}
+.review-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.review-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+.review-btn-sm {
+    padding: 7px 14px;
+    font-size: 13px;
     border-radius: 6px;
+}
+.review-btn-primary {
+    background-color: var(--blue, #275B8C);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(39, 91, 140, 0.22);
+}
+.review-btn-primary:hover:not(:disabled) {
+    background-color: #1e4870;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(39, 91, 140, 0.28);
+}
+.review-btn-secondary {
+    background-color: #ffffff;
+    color: #475569;
+    border-color: #cbd5e1;
+}
+.review-btn-secondary:hover:not(:disabled) {
+    background-color: #f1f5f9;
+    color: #1e293b;
 }
 .list-heading {
     font-size: 17px;
@@ -648,6 +753,7 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 12px;
     margin-bottom: 10px;
 }
 .user-meta {
@@ -655,12 +761,40 @@
     align-items: center;
     gap: 12px;
 }
-.avatar-img {
+.review-avatar-badge {
+    position: relative;
     width: 44px;
     height: 44px;
+    min-width: 44px;
     border-radius: 50%;
-    object-fit: cover;
+    background: linear-gradient(135deg, #275B8C 0%, #3b82f6 100%);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
     border: 2px solid #e2e8f0;
+    user-select: none;
+}
+.review-avatar-badge.is-sub {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    font-size: 13px;
+}
+.review-avatar-badge.is-admin {
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+}
+.avatar-img,
+.avatar-sub-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
 }
 .name-badge-row {
     display: flex;
@@ -678,7 +812,7 @@
     color: #166534;
     font-size: 11px;
     font-weight: 600;
-    padding: 2px 8px;
+    padding: 3px 9px;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
@@ -691,6 +825,7 @@
 }
 .review-stars {
     font-size: 14px;
+    white-space: nowrap;
 }
 .review-stars i {
     color: #d1d5db;
@@ -700,9 +835,10 @@
 }
 .review-body .review-text {
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.65;
     color: #334155;
     margin: 0;
+    white-space: pre-line;
 }
 .review-actions-bar {
     display: flex;
@@ -713,17 +849,18 @@
     background: none;
     border: none;
     color: #64748b;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 0;
+    padding: 4px 0;
     transition: color 0.15s;
 }
 .btn-action-text:hover {
-    color: var(--blue, #0d6efd);
+    color: var(--blue, #275B8C);
 }
 .btn-action-text.text-edit:hover {
     color: #0284c7;
@@ -735,8 +872,8 @@
     margin-top: 12px;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 12px;
+    border-radius: 10px;
+    padding: 14px;
 }
 .replies-sub-list {
     margin-top: 14px;
@@ -757,19 +894,13 @@
     background: #f0f7ff;
     border-color: #bae6fd;
 }
-.avatar-sub-img {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    object-fit: cover;
-}
 .admin-badge {
     background: #dbeafe;
     color: #1e40af;
     font-size: 11px;
     font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -779,14 +910,15 @@
     color: #475569;
     font-size: 11px;
     font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
 }
 .reply-body .reply-text {
     font-size: 13.5px;
     color: #334155;
-    margin: 6px 0 0 0;
-    line-height: 1.5;
+    margin: 8px 0 0 0;
+    line-height: 1.55;
+    white-space: pre-line;
 }
 .reply-actions-bar {
     display: flex;
@@ -924,7 +1056,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         text: data.message || "Đã có lỗi xảy ra."
                     });
                     btnSubmitReview.disabled = false;
-                    btnSubmitReview.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> Gửi Đánh Giá';
+                    btnSubmitReview.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Gửi Đánh Giá';
                 }
             } catch (err) {
                 console.error(err);
@@ -934,7 +1066,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     text: "Không thể kết nối đến máy chủ. Vui lòng thử lại!"
                 });
                 btnSubmitReview.disabled = false;
-                btnSubmitReview.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> Gửi Đánh Giá';
+                btnSubmitReview.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Gửi Đánh Giá';
             }
         });
     }

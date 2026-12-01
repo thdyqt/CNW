@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <fmt:setLocale value="vi_VN" />
 
 <jsp:include page="../layouts/header.jsp" />
@@ -98,13 +99,21 @@
         <c:otherwise>
             <div class="admin-review-list">
                 <c:forEach var="rev" items="${reviewList}">
+                    <c:set var="revInitial" value="${not empty rev.userName ? fn:toUpperCase(fn:substring(fn:trim(rev.userName), 0, 1)) : 'K'}" />
+                    <c:set var="hasRevAvatar" value="${not empty rev.userAvatar and not fn:contains(rev.userAvatar, 'AvatarIcon')}" />
+                    <c:set var="revAvatarUrl" value="${rev.userAvatar.startsWith('http') ? rev.userAvatar : pageContext.request.contextPath.concat(rev.userAvatar)}" />
                     <div class="admin-review-item" id="admin-rev-${rev.id}" style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; margin-bottom: 16px; background: #fafafa;">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
                             <div style="display: flex; gap: 12px; align-items: center;">
-                                <img src="${not empty rev.userAvatar ? rev.userAvatar : '/admin/assets/images/AvatarIcon2.jpg'}" alt="${rev.userName}" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover;" />
+                                <div style="position: relative; width: 42px; height: 42px; min-width: 42px; border-radius: 50%; background: linear-gradient(135deg, #275B8C 0%, #3b82f6 100%); color: #fff; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                                    <span>${revInitial}</span>
+                                    <c:if test="${hasRevAvatar}">
+                                        <img src="${revAvatarUrl}" alt="${fn:escapeXml(rev.userName)}" style="position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;" onerror="this.remove();" />
+                                    </c:if>
+                                </div>
                                 <div>
                                     <div style="display: flex; align-items: center; gap: 8px;">
-                                        <span style="font-weight: 700; color: #1e293b; font-size: 15px;">${rev.userName}</span>
+                                        <span style="font-weight: 700; color: #1e293b; font-size: 15px;"><c:out value="${rev.userName}" /></span>
                                         <c:if test="${not empty rev.orderCode}">
                                             <span style="background: #e0f2fe; color: #0369a1; font-size: 11px; padding: 2px 7px; border-radius: 4px; font-weight: 600;">
                                                 Đơn #${rev.orderCode}
