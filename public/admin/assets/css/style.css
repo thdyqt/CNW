@@ -1841,3 +1841,41 @@ div:where(.swal2-container).swal2-top-end,
 .alert .close-alert:hover {
   opacity: 1;
 }
+
+/* Password Show/Hide Toggle */
+.password-input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrap input[type="password"],
+.password-input-wrap input[type="text"] {
+  padding-right: 44px !important;
+  box-sizing: border-box;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  z-index: 2;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+  color: #4880FF;
+  background: rgba(72, 128, 255, 0.1);
+}
