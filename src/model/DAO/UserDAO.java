@@ -223,17 +223,30 @@ public class UserDAO {
 
     /** Updates only customer-editable profile fields; email and account status are immutable here. */
     public boolean updateCustomerProfile(int id, String fullName, String phone, String address) {
-        String sql = "UPDATE users SET full_name = ?, phone = ?, address = ?, slug = ?, "
-                   + "updated_by = 'Khách hàng', updated_at = NOW() "
-                   + "WHERE id = ? AND deleted = 0 AND status = 'active'";
+        return updateCustomerProfile(id, fullName, phone, address, null);
+    }
+
+    public boolean updateCustomerProfile(int id, String fullName, String phone, String address, String avatarUrl) {
+        StringBuilder sql = new StringBuilder("UPDATE users SET full_name = ?, phone = ?, address = ?, slug = ?, "
+                   + "updated_by = 'Khách hàng', updated_at = NOW()");
+        List<Object> params = new ArrayList<>();
+        params.add(fullName != null ? fullName.trim() : "");
+        params.add(phone != null ? phone.trim() : "");
+        params.add(address != null ? address.trim() : "");
+        params.add(CategoryDAO.toSlug(fullName));
+        if (avatarUrl != null) {
+            sql.append(", avatar = ?");
+            params.add(avatarUrl);
+        }
+        sql.append(" WHERE id = ? AND deleted = 0 AND status = 'active'");
+        params.add(id);
+
         try (Connection conn = DBContext.getConnection()) {
             if (conn != null) {
-                try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                    ps.setString(1, fullName != null ? fullName.trim() : "");
-                    ps.setString(2, phone != null ? phone.trim() : "");
-                    ps.setString(3, address != null ? address.trim() : "");
-                    ps.setString(4, CategoryDAO.toSlug(fullName));
-                    ps.setInt(5, id);
+                try (PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+                    for (int i = 0; i < params.size(); i++) {
+                        ps.setObject(i + 1, params.get(i));
+                    }
                     return ps.executeUpdate() > 0;
                 }
             }

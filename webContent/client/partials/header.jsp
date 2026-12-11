@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 
 <div class="top-header">
     <div class="container">
@@ -73,11 +74,40 @@
             <div class="inner-customer-account">
                 <c:choose>
                     <c:when test="${not empty sessionScope.customerUser}">
-                        <a href="${pageContext.request.contextPath}/account/profile" title="Thông tin cá nhân">
-                            <i class="fa-regular fa-user"></i>
-                            <span><c:out value="${sessionScope.customerUser.fullName}" /></span>
+                        <div class="customer-account-dropdown">
+                            <c:set var="hdrHasAvatar" value="${not empty sessionScope.customerUser.avatar and not fn:contains(sessionScope.customerUser.avatar, 'AvatarIcon')}" />
+                            <c:set var="hdrAvatarUrl" value="${hdrHasAvatar ? (sessionScope.customerUser.avatar.startsWith('http') ? sessionScope.customerUser.avatar : pageContext.request.contextPath.concat(sessionScope.customerUser.avatar)) : ''}" />
+                            <a class="customer-account-trigger" href="${pageContext.request.contextPath}/account/profile" title="Tài khoản của tôi">
+                                <c:choose>
+                                    <c:when test="${hdrHasAvatar}">
+                                        <img class="customer-header-avatar" src="${hdrAvatarUrl}" alt="" onerror="this.style.display='none';" />
+                                    </c:when>
+                                    <c:otherwise>
+                                        <i class="fa-regular fa-user"></i>
+                                    </c:otherwise>
+                                </c:choose>
+                                <span class="customer-account-name"><c:out value="${sessionScope.customerUser.fullName}" /></span>
+                                <i class="fa-solid fa-caret-down customer-account-caret"></i>
+                            </a>
+                            <ul class="customer-account-menu">
+                                <li>
+                                    <a href="${pageContext.request.contextPath}/account/profile">
+                                        <i class="fa-regular fa-id-card"></i>
+                                        <span>Thông tin cá nhân</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="${pageContext.request.contextPath}/account/orders">
+                                        <i class="fa-solid fa-clock-rotate-left"></i>
+                                        <span>Lịch sử đơn hàng</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <a class="inner-account-secondary" href="${pageContext.request.contextPath}/account/logout" title="Đăng xuất">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Đăng xuất</span>
                         </a>
-                        <a class="inner-account-secondary" href="${pageContext.request.contextPath}/account/logout">Đăng xuất</a>
                     </c:when>
                     <c:otherwise>
                         <a href="${pageContext.request.contextPath}/account/login">
