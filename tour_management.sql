@@ -21,6 +21,9 @@ SET time_zone = "+00:00";
 -- Cơ sở dữ liệu: `tour_management`
 --
 
+CREATE DATABASE IF NOT EXISTS tour_management;
+USE tour_management;
+
 -- --------------------------------------------------------
 
 --
@@ -118,40 +121,40 @@ CREATE TABLE `cities` (
 --
 
 INSERT INTO `cities` (`id`, `name`) VALUES
-(1, 'Quảng Ninh'),
-(2, 'Cà Mau'),
-(3, 'Đắk Lắk'),
-(4, 'Hà Tĩnh'),
-(5, 'Lâm Đồng'),
-(6, 'Lạng Sơn'),
-(7, 'Sơn La'),
-(8, 'Tuyên Quang'),
-(9, 'Hà Nội'),
-(10, 'Hồ Chí Minh'),
-(11, 'Đà Nẵng'),
-(12, 'Cao Bằng'),
-(13, 'Đồng Tháp'),
-(14, 'Hưng Yên'),
-(15, 'Phú Thọ'),
-(16, 'Quảng Ngãi'),
-(17, 'Vĩnh Long'),
-(18, 'Hải Phòng'),
-(19, 'Huế'),
-(20, 'Bắc Ninh'),
-(21, 'An Giang'),
-(22, 'Điện Biên'),
+(1, 'An Giang'),
+(2, 'Bắc Ninh'),
+(3, 'Cà Mau'),
+(4, 'Cao Bằng'),
+(5, 'Cần Thơ'),
+(6, 'Đà Nẵng'),
+(7, 'Đắk Lắk'),
+(8, 'Điện Biên'),
+(9, 'Đồng Nai'),
+(10, 'Đồng Tháp'),
+(11, 'Gia Lai'),
+(12, 'Hà Nội'),
+(13, 'Hà Tĩnh'),
+(14, 'Hải Phòng'),
+(15, 'Huế'),
+(16, 'Hưng Yên'),
+(17, 'Khánh Hòa'),
+(18, 'Lai Châu'),
+(19, 'Lạng Sơn'),
+(20, 'Lào Cai'),
+(21, 'Lâm Đồng'),
+(22, 'Nghệ An'),
 (23, 'Ninh Bình'),
-(24, 'Tây Ninh'),
-(25, 'Thái Nguyên'),
-(26, 'Cần Thơ'),
-(27, 'Đồng Nai'),
-(28, 'Gia Lai'),
-(29, 'Khánh Hòa'),
-(30, 'Lai Châu'),
-(31, 'Lào Cai'),
-(32, 'Nghệ An'),
-(33, 'Quảng Trị'),
-(34, 'Thanh Hóa');
+(24, 'Phú Thọ'),
+(25, 'Quảng Ngãi'),
+(26, 'Quảng Ninh'),
+(27, 'Quảng Trị'),
+(28, 'Sơn La'),
+(29, 'Tây Ninh'),
+(30, 'Thái Nguyên'),
+(31, 'Thanh Hóa'),
+(32, 'Thành phố Hồ Chí Minh'),
+(33, 'Tuyên Quang'),
+(34, 'Vĩnh Long');
 
 -- --------------------------------------------------------
 
